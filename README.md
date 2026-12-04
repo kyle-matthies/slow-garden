@@ -7,7 +7,7 @@ The first dogfood target is slowgarden.app on phone, tablet, and desktop. The we
 ## Start here
 
 - [Project brief](documents/PROJECT_BRIEF.md)
-- [Multi-horizon roadmap](documents/ROADMAP.md)
+- [Roadmap and current program increment](documents/ROADMAP.md)
 - [Decision log](documents/DECISION_LOG.md)
 - [Research register](documents/RESEARCH_REGISTER.md)
 - [Risk register](documents/RISK_REGISTER.md)
@@ -19,9 +19,9 @@ The first dogfood target is slowgarden.app on phone, tablet, and desktop. The we
 |---|---|
 | `documents/` | Canonical planning, product, design, architecture, and operations records |
 | `prototypes/` | Disposable experience and technical spikes |
-| `applications/` | Reserved for the production SwiftUI iOS client and React web companion |
-| `services/` | Reserved for batch, orchestration, and integration services |
-| `packages/` | Reserved for shared domain contracts, design tokens, and evaluation utilities |
+| `applications/` | `web`: the Next.js web garden, the shipping client. `ios`: a preserved SwiftUI prototype |
+| `services/` | `garden-worker`: the tending worker and its evaluation harness |
+| `packages/` | Shared domain contracts |
 | `infrastructure/` | Reserved for reviewed infrastructure-as-code and deployment configuration |
 | `tests/` | Cross-system fixtures, evaluation cases, and end-to-end tests |
 
