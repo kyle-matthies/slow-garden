@@ -7,7 +7,7 @@ This directory is the canonical product-planning corpus for Slow Garden.
 | Record | Purpose | Update trigger |
 |---|---|---|
 | [Project brief](PROJECT_BRIEF.md) | Stable product thesis, audience, loop, and boundaries | Product thesis or target user changes |
-| [Roadmap](ROADMAP.md) | Multi-horizon work, phase gates, dependencies, and feature sequencing | A gate passes, fails, or changes |
+| [Roadmap](ROADMAP.md) | Current state, the active program increment, prioritised backlog, owner decision queue and horizon status | A gate passes, fails, or changes; each increment boundary |
 | [Decision log](DECISION_LOG.md) | Accepted and provisional product decisions | A durable choice is made or reversed |
 | [Research register](RESEARCH_REGISTER.md) | Questions, methods, evidence, and study queue | Research begins or evidence arrives |
 | [Risk register](RISK_REGISTER.md) | Product, safety, privacy, delivery, and business risks | Risk exposure or mitigation changes |
@@ -20,6 +20,7 @@ This directory is the canonical product-planning corpus for Slow Garden.
 - `architecture/`: system context, data contracts, AI pipeline, privacy, security, and architecture decisions.
 - `operations/`: environments, deployment, observability, incident response, cost controls, and release gates.
 - `templates/`: lightweight formats for repeatable decisions and experiments.
+- `archive/`: superseded records kept for provenance, including the [roadmap through November 2026](archive/ROADMAP_THROUGH_2026-11.md).
 
 ## Current H0 and H1 working records
 
