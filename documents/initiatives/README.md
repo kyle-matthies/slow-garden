@@ -25,7 +25,11 @@ adding tracking or treating implementation as measured commercial impact.
 
 ## September 2026 wave
 
-Current status as of September 27: all listed PRs merged. Main CI passed on
+Closed as a wave on 2026-12-03 (D-032): what each initiative left unproven is carried
+by a named backlog item in the [roadmap](../ROADMAP.md), and initiative 10 is superseded.
+The table below is the September 27 status, kept as history.
+
+Status as of September 27: all listed PRs merged. Main CI passed on
 `db83d5a`; [reconciliation and next priorities](../operations/RECONCILIATION_2026-09-27.md)
 separate that result from remaining acceptance gates.
 

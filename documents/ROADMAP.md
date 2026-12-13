@@ -1,569 +1,281 @@
-# Multi-horizon planning roadmap
+# Roadmap
 
-Status: Living garden and tending implementation merged; November 4 growth releases #29/#30 are tracked below. Hosted tending schema applied November 1; a supervised provider run completed November 2. Automatic tending remains off. Historical native-first roadmap below is retained for provenance. See operations/AI_ACTIVATION_RUNBOOK.md for current activation gates.
-Planning model: Evidence-gated horizons, not date commitments
-Primary rule: Do not advance a horizon because code exists; advance when its exit evidence exists.
+Status: Groomed 2026-12-03 under D-032. This replaces the multi-horizon planning
+roadmap, which is preserved at [archive/ROADMAP_THROUGH_2026-11.md](archive/ROADMAP_THROUGH_2026-11.md).
+Planning model: evidence-gated horizons, not date commitments. Windows below are
+sequencing targets.
+Primary rule: do not advance a horizon because code exists; advance when its exit
+evidence exists.
 
-## Current delivery — November 4 activation and return-value improvements
+## Where the product stands
 
-Five implementation lanes are tracked in the [growth delivery plan](operations/GROWTH_DELIVERY_2026-11-04.md):
-clearer landing positioning, recoverable first-run writing, reliable import retry,
-truthful tending activity, and exact-entry resume from the primary garden.
-PR #29 delivers the landing, import and tending slices; PR #30 carries recovery
-and resume. All five have passed implementation review and synthetic journeys;
-GitHub merge/check/deployment receipts establish the release state.
-These are testable product hypotheses; no conversion or retention lift is claimed.
-There is no new tracking, acquisition campaign or change to AI activation gates.
+Verified 2026-12-03. Hosted facts are from the [hosted state receipt](operations/HOSTED_STATE_2026-12-03.md).
 
-## Current web priority — 2026-10-09 living garden and first-class tending
+| Area | State |
+|---|---|
+| Code | 42 pull requests merged. `main` is `9aa7c75`; CI passed on it and it is the production deployment (November 19). No change since. |
+| Tests | 977 database assertions, 441 web, 88 node, 93 worker, all passing locally on November 18. Axe runs by script, not in CI. |
+| Hosted schema | All 14 migrations applied. The repository's records still say seven are pending; there is no apply receipt. |
+| Tending | Built end to end. Every switch is off, the allowlist is empty, no model is pinned, the worker is not known to be deployed. Two passes exist; the supervised run on November 2 returned four marks and no bloom. Nightly tending has never run. |
+| Deletion | Built at every level, switched off in the database and the web app. |
+| Phone and App Store | Phone-first navigation, client data layer, browser store and static export are merged, the last two behind flags. No native shell exists. ADR-009 is still "proposed". Nothing has been checked on a real phone or in Safari. |
+| People | One tenant, the owner. |
+| Evidence | None of the twelve research questions is closed. All eighteen risks are open. The brief's success definition has not been tested. |
+| Measurement | None. No analytics by decision; no content-free counts either. |
 
-Status: Authorized by D-022, [ADR-007](architecture/ADR-007_LIVING_GARDEN_SCENE.md)
-and [ADR-008](architecture/ADR-008_TENDING_TIERS.md). Design:
-[LIVING_GARDEN.md](design/LIVING_GARDEN.md). Each item is one reviewable PR. Activation
-stays gated by the [runbook](operations/AI_ACTIVATION_RUNBOOK.md).
+## Assessment
 
-- [x] PR 0 · Decisions, ADRs, living-garden spec, asset manifest and prompt pack.
-- [x] A1 · Scene foundation: `motion`, camera, layers, palettes, atmosphere canvas, growth/layout/genome/species modules.
-- [x] B2 · Web tending contract and synthetic fixtures.
-- [x] A2 · Living plants, beds, plant focus, writing page that stills the scene.
-- [x] A5 · Tending surfaces and `/garden/meadow-preview` synthetic scenes.
-- [x] A3 · Garden ring for many gardens.
-- [x] A4 · Cabinet clipping board and press transition.
-- [x] B3 · `tending_tiers` migration with pgTAP tests; hosted apply verified November 1.
-- [x] B4 · `tend-connect-v3` two-stage worker implementation; deployment pending.
-- [x] B5 · Evaluation families, thresholds and a synthetic-only model-run harness; model evaluation pending.
-- [x] B6 · Nightly enqueue function, scheduler runbook, and "Tend overnight" setting. Scheduling migration and hosted jobs are still pending.
-- [x] B7 · Live tending wiring in the scene and list.
-- [x] A6 · Accessibility, performance and visual implementation receipts; physical-phone acceptance remains open.
-- [ ] Gate · Owner go/no-go through runbook phases 0.4 → 4b.
+The build is two horizons ahead of the evidence. By what exists, the product is at the
+end of H2 on the web. By what has been shown, it has not left H1: nobody, including
+the owner, has woken to a bloom from their own writing in production, so the question
+the product exists to answer (K-001: is this better than a journal plus a weekly
+summary?) is untouched.
 
-Build completion above means merged implementation, not hosted AI acceptance.
-PRs #20–#26 are merged; that release code was `1645ef6`. The account's overnight
-preference is on and the provider key was tested in a one-time supervised run.
-Automatic tending remains off; permanent worker/scheduling and quality/lifecycle
-gates remain pending. See the [November 1 hosted receipt](operations/TENDING_STATUS_2026-11-01.md)
-and [November 2 supervised receipt](operations/SUPERVISED_TENDING_2026-11-02.md)
-for dated evidence and the remaining activation sequence. September initiative boxes below
-retain their broader acceptance gates rather than merely tracking code merges.
+Three finished tracks are parked behind switches (tending, deletion, the browser data
+path and static export), and every one of them is waiting on the owner rather than on
+engineering. Adding a fourth surface would deepen that queue. The next unit of
+progress is evidence, and the only way to get it is to turn tending on for the owner
+and use it.
 
-This section supersedes the "botanical scrapbook" and "scheduled tending" deferrals
-below. Explore mode, native iOS and team features remain deferred.
+## PI-1 · First light
 
-## Current web priority — 2026-09-10 initiative wave
+**Objective.** Kyle wakes to real blooms from his own writing for four weeks, and
+decides on recorded evidence whether to continue, narrow, reposition or stop.
 
-Status 2026-09-27: PRs #6–#16 merged on September 11 into `db83d5a`.
-Main CI passed for that exact commit. The implementation wave is merged; physical-device,
-real-tenant, AI activation, and product-learning gates are separate. See the
-[September reconciliation](operations/RECONCILIATION_2026-09-27.md) for evidence and
-prioritized remaining work. Unchecked initiative boxes below retain their broader
-acceptance gates; they do not mean the code is unmerged.
+**Target window.** 2026-12-07 to 2027-02-14, ten weeks. The four dogfood weeks start
+when nightly tending is on, whenever that is; the window moves with it.
 
-The September wave ([plan](operations/INITIATIVE_WAVE_2026-09.md), D-021) drives the
-no-AI garden toward a voluntary return and prepares honest activation gates. Each item
-is one reviewable pull request with a record under [documents/initiatives](initiatives/README.md).
+**Freeze.** No new product surface, visual polish, growth lane, pricing work or pilot
+preparation during PI-1, except fixes that the owner's daily use turns up. The
+November 4 growth hypotheses stay unmeasured until there are people to measure.
 
-- [ ] 1 · P0 Test foundation ([#14](https://github.com/kyle-matthies/slow-garden/pull/14), merged September 11): Vitest harness in CI for web logic and components.
-- [ ] 2 · P0 Durable writing ([#13](https://github.com/kyle-matthies/slow-garden/pull/13), merged September 11): IndexedDB drafts with recovery, Ctrl/Cmd+Enter save, quiet page.
-- [ ] 3 · P1 Return Cabinet ([#15](https://github.com/kyle-matthies/slow-garden/pull/15), merged September 11): 0–3 bloom reveal, exact clipping links, fixture preview.
-- [ ] 4 · P1 Evaluation corpus ([#8](https://github.com/kyle-matthies/slow-garden/pull/8), merged September 11): 48 distinct cases, supersession/exclusion/correction fixtures, deterministic report.
-- [ ] 5 · P1 Activation readiness ([#10](https://github.com/kyle-matthies/slow-garden/pull/10), merged September 11): expired-job and duplicate handling, canary dry run, runbook.
-- [ ] 6 · P1 Import and portability ([#9](https://github.com/kyle-matthies/slow-garden/pull/9), merged September 11): Markdown import with preview; export v2 with separated derived material.
-- [ ] 7 · P1 Chronology and search ([#12](https://github.com/kyle-matthies/slow-garden/pull/12), merged September 11): timeline lens and bounded search with excerpts.
-- [ ] 8 · P1 Accessibility and mobile ([#16](https://github.com/kyle-matthies/slow-garden/pull/16), merged September 11): axe pass, dark mode, reduced motion, 390px receipts.
-- [ ] 9 · P1 Security hardening ([#11](https://github.com/kyle-matthies/slow-garden/pull/11), merged September 11): CSP and security headers, CI audit, threat-model receipts.
-- [ ] 10 · P2 First-run onboarding ([#7](https://github.com/kyle-matthies/slow-garden/pull/7), merged September 11): sign-in to first saved entry in one quiet flow.
+### Objectives
 
-All ten implementation PRs and integration PR #6 merged on 2026-09-11. Historical local and synthetic evidence is in the wave plan and final review; this reconciliation does not establish new hosted or physical-device evidence.
-
-Out of this wave: scheduled tending, provider activation, native iOS, botanical scrapbook,
-Explore mode, team features, hosted configuration changes.
-
-## Previous web priority — 2026-09-09 functional feedback
-
-- [ ] Deliver session-aware logo/entry navigation and verified persistent browser login.
-- [ ] Present Garden → Topics → Thoughts → dated Entries; preserve location on reload.
-- [ ] Surface recent writing, entry counts and timestamps, and explicit Archive / Restore.
-- [ ] Distinguish AI availability from saved topic permissions without activating AI.
-- [ ] Verify synthetic browser journeys, local auth, tenant boundaries, and mobile clarity.
-- [ ] Future visual phase: [authentic botanical scrapbook](design/BOTANICAL_SCRAPBOOK_ROADMAP.md).
-
-PR #4 merged on September 9. The checklist above retains delivery evidence gates,
-not an outstanding code merge. The functional implementation and visual deferral belong
-to the same change. Mark
-these delivery items complete only with verified release evidence; a local commit
-alone does not close delivery. D-020 records the terminology and lifecycle decisions.
-
-## 2026-08-26 implementation receipt
-
-- Implemented the production-shaped native iPhone project, shared Swift domain, conditional SwiftData adapter, local outbox, immutable revisions and pass snapshots, five-minute foreground-reconciled fixture tending, Meadow/Cabinet views, multi-garden lifecycle, exact evidence, and append-only bloom responses.
-- Added a portable behavior runner, Xcode UI journey test, approved visual assets, and versioned contract fixture.
-- Portable Swift build, domain behavior checks, JSON syntax, project-file syntax, and existing web prototype verification can run now.
-- Full Xcode is not installed. Simulator/device build, SwiftData macro generation, protected-file inspection, force-quit relaunch, VoiceOver, Dynamic Type, reduced-motion, screenshot comparison, and XCUITest evidence remain open; H1 does not advance on source code alone.
-
-## Horizon map
-
-| Horizon | Product state | Main question | Feature class |
+| # | Objective | Value | Done when |
 |---|---|---|---|
-| H0: Frame | Concept and research program | Is delayed, visual synthesis meaningfully better than journaling plus a weekly summary? | No production features |
-| H1: Prove | Instrumented experience prototype | Can the seed-to-bloom loop create value without interrupting or overpowering the person? | Core loop only |
-| H2: Build | Native iOS personal beta + web companion foundation | Can the loop run safely and reliably across isolated private tenants? | Personal garden V1 |
-| H3: Extend | Agent-connected and multi-surface product | Which adjacent workflows strengthen the core rather than turn it into an automation dashboard? | Web depth, Codex workbench, deeper research |
-| H4: Generalize | Team or institutional product | Can collaboration serve organizations without weakening personal tenant boundaries? | Collaboration, innovation, platform APIs |
-
-## Dependency chain
-
-```text
-Product thesis and research plan
-        |
-        v
-Interaction model + trust contract
-        |
-        +--> Visual and motion directions
-        |
-        +--> Data and provenance model
-        |
-        v
-Instrumented prototype + offline batch study
-        |
-        v
-Architecture selection + threat model + evaluation harness
-        |
-        v
-Native iOS alpha + web companion + four-week dogfood
-        |
-        +--> Deeper web curation
-        +--> Codex workbench
-        +--> External beta / team innovation
-```
-
----
-
-## H0: Frame the product and evidence program
-
-### Phase 0.1: Project foundations
-
-Goal: Create one durable source of truth and prevent premature implementation choices.
-
-Tasks:
-
-- [x] Create an isolated Code-rooted Git repository.
-- [x] Record the product brief, initial decisions, risks, and research questions.
-- [x] Define planning status language and document ownership.
-- [ ] Choose the final working name and naming test criteria.
-- [x] Define the privacy classification for source notes, derived blooms, research sources, telemetry, and exports.
-- [x] Define how this project relates to Kyle Knowledge, Agent Ops, and the existing Personal OS without making any of them a V1 dependency.
-- [x] Decide whether accepted product decisions should also project into the Kyle Knowledge vault and what constitutes a migration receipt.
-- [ ] Define repository contribution, review, branch, commit, and release conventions before implementation begins.
-- [ ] Decide license and repository visibility before any remote is created.
-
-Outputs:
-
-- Canonical planning index.
-- Accepted initial decision set.
-- Project-to-personal-system boundary map.
-- Repository and privacy policy.
-
-Exit gate:
-
-- A new contributor can locate the current thesis, open decisions, risks, and next planning task in under five minutes.
-
-### Phase 0.2: Problem and market research
-
-Goal: Prove the problem is more specific than “AI journaling” or “background agents.”
-
-Tasks:
-
-- [x] Write a jobs-to-be-done statement for personal reflection, decision incubation, creative problem solving, and research gardening.
-- [x] Inventory current behavior using existing tools: paper/GoodNotes, journal, Obsidian, ChatGPT/Codex, and project notes.
-- [ ] Run a two-week diary study of moments when immediate AI would interrupt thought and delayed synthesis could help.
-- [x] Catalog adjacent products across AI journals, visual canvases, knowledge gardens, agent workspaces, and innovation-management tools.
-- [x] Compare each product on capture interruption, accumulation, spatiality, delayed processing, provenance, correction, agency, and return ritual.
-- [x] Identify the smallest differentiated wedge that existing products do not already satisfy.
-- [ ] Test concept language including temporal co-thinking, slow AI, thinking garden, and asynchronous prompting.
-- [ ] Interview or observe 5 to 8 reflective knowledge workers only after Kyle-first workflows are documented.
-- [x] Define disconfirming evidence that would stop or reposition the product.
-
-Outputs:
-
-- Current-workflow map.
-- Competitive and substitute matrix.
-- Ranked problem statements.
-- Differentiation memo and stop conditions.
-
-Exit gate:
-
-- Evidence identifies one high-frequency or high-importance problem where accumulation and delay improve the outcome, not merely the atmosphere.
-
-### Phase 0.3: Product principles and trust contract
-
-Goal: Make human agency testable rather than aspirational.
-
-Tasks:
-
-- [x] Define what the system may observe, infer, research, remember, and propose.
-- [x] Define what always requires approval: knowledge promotion, external messages, project changes, code, publication, and data sharing.
-- [x] Specify how observation, inference, uncertainty, contradiction, and research appear in the UI.
-- [x] Define the correction model: reject, edit interpretation, dispute source, mark coincidence, and prevent recurrence.
-- [x] Define the no-output behavior for sparse, duplicate, contradictory, or unchanged input.
-- [x] Define maximum bloom count and information density for each return.
-- [x] Define retention, export, deletion, model-training, and account-recovery promises.
-- [x] Define the boundary between reflective support and mental-health or clinical claims.
-- [x] Write anti-goals for engagement streaks, manipulative notifications, false certainty, and gamified emotional scoring.
-
-Outputs:
-
-- Product-principles document.
-- Human-agency and approval matrix.
-- Data-use promise in plain language.
-- Safety and non-clinical positioning note.
-
-Exit gate:
-
-- Every automated behavior has a visible source, bounded permission, correction path, and no-action fallback.
-
----
-
-## H1: Prove the temporal experience
-
-### Phase 1.1: Information and interaction architecture
-
-Goal: Define the smallest complete seed-to-bloom loop before visual styling.
-
-Tasks:
-
-- [x] Map end-to-end journeys for first seed, ongoing capture, spatial arrangement, waiting, return, bloom review, correction, and archive.
-- [x] Define entities and language: seed, bed, cluster, path, garden pass, bloom, response, and workflow proposal.
-- [x] Specify seed creation, editing, revision history, deletion, restoration, and attachment behavior.
-- [x] Specify spatial canvas behavior across mouse, touch, keyboard, and small screens.
-- [x] Decide when chronology, search, filters, tags, and project context appear without overtaking the garden.
-- [x] Define garden-pass states: queued, snapshotting, processing, partially complete, complete, failed, cancelled, superseded, and stale.
-- [x] Define return timing and notification rules that avoid pressure or false urgency.
-- [x] Specify bloom lifecycle: new, viewed, kept, corrected, pruned, promoted, and superseded.
-- [x] Design provenance inspection from a bloom back to exact source revisions.
-- [x] Design empty, loading, offline, failed, stale, contradictory, and reduced-motion states.
-- [x] Define manual “let this grow” and automatic cadence controls separately from processing depth.
-
-Outputs:
-
-- Journey maps and state diagrams.
-- Domain glossary.
-- Screen and state inventory.
-- Interaction contract for the prototype.
-
-Exit gate:
-
-- The full loop can be tested in a clickable prototype without a live model or backend.
-
-### Phase 1.2: Visual, motion, and content design
-
-Goal: Turn the Flower inspiration into an interaction language rather than decorative animation.
-
-Tasks:
-
-- [x] Produce exactly three distinct visual directions establishing a Garden grammar that can extend to Return Reveal and Bloom Detail.
-- [ ] Establish how seeds, paths, clusters, and blooms differ visually without relying only on color.
-- [ ] Define color semantics and prevent decorative colors from implying unsupported meaning.
-- [ ] Define motion principles for gathering, wind, growth, reveal, correction, and pruning.
-- [ ] Prototype reduced-motion equivalents for every meaningful animation.
-- [ ] Define typography for quiet capture, reflective reading, source evidence, and system uncertainty.
-- [ ] Design desktop, iPhone portrait, iPad, large text, keyboard-only, VoiceOver, dark mode, and low-power states.
-- [ ] Write interface language that avoids therapy claims, certainty inflation, and AI personification.
-- [ ] Test whether the garden remains legible with 5, 25, 100, and 1,000 seeds.
-- [ ] Establish reusable design tokens only after a visual direction is selected.
-
-Outputs:
-
-- Selected visual direction with rejected alternatives preserved.
-- Motion storyboard and reduced-motion mapping.
-- Content and uncertainty language guide.
-- Accessibility requirements and early design tokens.
-
-Exit gate:
-
-- Users can distinguish their material from system interpretation, understand why a bloom appeared, and complete the main loop without instruction.
-
-### Phase 1.3: Wizard-of-Oz and batch-quality study
-
-Goal: Validate the return before building the production intelligence system.
-
-Tasks:
-
-- [ ] Create a synthetic and privacy-safe seed corpus with sparse, repetitive, contradictory, evolving, and unrelated cases.
-- [ ] Manually assemble garden-pass snapshots from real Kyle-first inputs under a documented private-data procedure.
-- [ ] Generate candidate blooms offline using at least two prompt or workflow approaches.
-- [ ] Compare immediate per-entry feedback against delayed cross-entry synthesis.
-- [ ] Blind-review outputs for novelty, faithfulness, usefulness, emotional overreach, and source support.
-- [ ] Test one-bloom, three-bloom, and report-style returns to find the overwhelm threshold.
-- [ ] Measure keep, correct, prune, promote, and “obvious summary” rates.
-- [ ] Test no-output behavior and adversarial cases such as prompt injection inside notes.
-- [ ] Record which insights required elapsed time or accumulated evidence.
-- [ ] Define the first evaluation rubric and release threshold for batch quality.
-
-Outputs:
-
-- Reusable evaluation corpus and rubric.
-- Comparative study results.
-- Validated return format or a documented pivot.
-- Initial prompt/workflow candidates.
-
-Exit gate:
-
-- Delayed synthesis beats the immediate-feedback baseline on usefulness and preserves source faithfulness without increasing overreach.
-
----
-
-## H2: Build and validate the native iOS personal beta
-
-### Phase 2.1: Architecture selection and technical spikes
-
-Goal: Choose infrastructure from measured requirements rather than habit.
-
-Tasks:
-
-- [x] Quantify expected seed volume, attachment size, garden count, snapshot size, batch duration, concurrency, and monthly cost envelope.
-- [x] Decide native iOS-first client architecture, web-companion boundary, and rendering models with measured fallback gates.
-- [x] Finalize `applications/`, `packages/`, `prototypes/`, and `supabase/` boundaries.
-- [x] Compare managed Postgres/Supabase against local-first and hybrid storage options.
-- [x] Decide authentication, authorization, encryption, key ownership, backup, deletion, and account recovery.
-- [x] Define the source-revision, snapshot, bloom, provenance, response, evaluation, and job-ledger schemas.
-- [x] Define API/event contracts and idempotency keys for garden passes.
-- [x] Compare scheduled polling, database triggers, queues, durable workflows, and Codex scheduled tasks for orchestration.
-- [x] Define model-provider abstraction, batch API use, structured output validation, retries, fallbacks, budgets, and cancellation.
-- [x] Define prompt/version provenance and reproducible reruns.
-- [x] Decide attachment storage, text extraction, image handling, and content limits, with backup activation gate.
-- [ ] Prototype spatial rendering at 1,000 nodes on target iPhone and desktop hardware.
-- [ ] Prototype offline capture, conflict resolution, and delayed sync.
-- [x] Produce a threat model covering private data, prompt injection, cross-garden leakage, service credentials, logs, and exports.
-- [x] Produce a cost model for inference, storage, egress, observability, and backups.
-
-Outputs:
-
-- Architecture decision records.
-- System context and data-flow diagrams.
-- Tested performance, offline, orchestration, and privacy spikes.
-- Threat model, cost model, and rollback plan.
-
-Exit gate:
-
-- The chosen architecture meets documented privacy, offline, reliability, performance, and cost thresholds with spike evidence.
-
-### Phase 2.2: Alpha delivery plan
-
-Goal: Convert the architecture into small, independently verifiable work packages.
-
-Tasks:
-
-- [ ] Write separate implementation briefs for identity, garden data, canvas, batch orchestration, bloom review, provenance, settings, and observability.
-- [ ] Define schema migration order and reversible rollback for each data change.
-- [x] Define API contracts with versioning and compatibility rules.
-- [x] Define shared domain types and ownership between client and service layers.
-- [x] Define seed data, test fixtures, local development, preview, and production environments.
-- [x] Define CI checks for types, lint, unit, integration, accessibility, security, migration, and end-to-end tests.
-- [ ] Define deployment promotion and rollback gates.
-- [ ] Define feature flags for processing modes, external research, notifications, and new model workflows.
-- [x] Define operational dashboards, alerts, cost budgets, and incident ownership.
-- [x] Break work into 1-to-3-day issues with explicit dependencies and acceptance criteria.
-
-Outputs:
-
-- Decision-complete alpha epic and child issues.
-- Environment and release plan.
-- Testing pyramid and fixtures plan.
-- Operational readiness checklist.
-
-Exit gate:
-
-- An unfamiliar implementer can take any first-wave issue without making an unstated product or architecture decision.
-
-### Phase 2.3: Native iOS alpha feature sequence
-
-Feature group A, trusted source foundation:
-
-- Revisioned seed CRUD and deletion recovery.
-- Garden and bed organization.
-- Authentication and tenant-isolated personal authorization.
-- Encrypted transport, private storage, export, and deletion.
-- Provenance-ready source identifiers.
-
-Feature group B, quiet thinking surface:
-
-- One-handed native Meadow garden with mobile-appropriate spatial exploration.
-- Fast text capture and editing.
-- Touch, dictation, share-sheet capture, encrypted offline queue, and sync-conflict handling.
-- Chronology and bounded search as secondary lenses.
-- No AI during capture.
-
-Feature group C, asynchronous return:
-
-- Snapshot creation and eligibility rules.
-- Manual and weekly garden passes.
-- Job status, retry, cancellation, stale-result detection, and budgets.
-- Tend and Connect modes.
-- Maximum-three-bloom reveal and review.
-
-Feature group D, trust and learning:
-
-- Exact source-revision links.
-- Observation/inference/research labels.
-- Keep, correct, prune, annotate, and promote responses.
-- Prompt/workflow version recording.
-- Evaluation sampling and privacy-minimized telemetry.
-
-Feature group E, alpha readiness:
-
-- Reduced motion, VoiceOver, large text, keyboard, and contrast validation.
-- Backup and restore drill.
-- Security review and dependency scan.
-- Cost guardrails and no-run behavior at budget limits.
-- Incident, rollback, and data-export verification.
-
-Web companion foundation:
-
-- Desktop Cabinet review, provenance inspection, search, and longer-form curation.
-- Contract-parity tests against the native client and the same source/derived authority rules.
-- Platform-specific offline behavior without shared UI-code constraints.
-
-Exit gate:
-
-- The alpha supports one complete private seed-to-bloom loop on native iPhone plus companion review on desktop web, including offline capture, failure recovery, provenance, correction, export, and deletion.
-
-### Phase 2.4: Four-week Kyle-first dogfood
-
-Goal: Decide whether the product earns continued investment.
-
-Tasks:
-
-- [ ] Select three live gardens: one decision, one creative/product problem, and one research inquiry.
-- [ ] Establish a baseline using current tools and a conventional weekly summary.
-- [ ] Run weekly Connect passes and opt-in Explore passes under fixed evaluation rules.
-- [ ] Record capture friction, useful surprises, obvious summaries, corrections, false connections, missed connections, and overwhelm.
-- [ ] Review no-output weeks, failed jobs, offline edits, and cross-device conflicts.
-- [ ] Conduct weekly qualitative reviews without tuning the system to every individual output.
-- [ ] Compare results against the baseline and predefined stop conditions.
-- [ ] Decide continue, narrow, reposition, or stop.
-
-Exit gate:
-
-- Continue only if the loop repeatedly creates source-faithful meaning that Kyle would miss or spend material effort producing with current tools.
-
----
-
-## H3: Extend a validated personal product
-
-### Phase 3.1: Deeper web companion and native extensions
-
-- [ ] Add desktop-scale comparison, chronology, project context, and multi-bloom curation without turning the companion into an admin dashboard.
-- [ ] Add native widgets, shortcuts, richer share-sheet intake, dictation, photos, and carefully bounded notifications after the core loop validates.
-- [ ] Preserve contract, provenance, and correction parity while allowing platform-specific interactions.
-- [ ] Test VoiceOver, Dynamic Type, reduced motion, keyboard, low connectivity, and interrupted background work on each platform.
-- [ ] Plan TestFlight privacy disclosures, web release controls, crash reporting, and rollback gates.
-
-Gate: Extensions must materially improve capture or review without weakening the quiet foreground or creating a second authority system.
-
-### Phase 3.2: Explore mode and deeper research
-
-- [ ] Define source-quality, recency, citation, contradiction, and uncertainty requirements.
-- [ ] Add research budgets, domain controls, source allow/block lists, and cancellation.
-- [ ] Separate personal inference from externally supported claims.
-- [ ] Add research packets that remain reviewable proposals.
-- [ ] Evaluate multi-agent research only against a simpler single-workflow baseline.
-
-Gate: External research must improve decisions without obscuring what came from Kyle versus the web.
-
-### Phase 3.3: Codex workbench
-
-- [ ] Map Codex project identity to gardens without replacing Agent Ops as the operational ledger.
-- [ ] Define read-only imports for project status, recent tasks, decisions, and delivery evidence.
-- [ ] Let Kyle attach notes to a project and classify them as reflection, correction, decision, or workflow request.
-- [ ] Generate bounded workflow proposals for research, documentation, requirements, tests, or code changes.
-- [ ] Require approval before task creation, external writes, branches, commits, PRs, messages, or publication.
-- [ ] Show source note, proposed scope, affected systems, permissions, cost, and expected receipt before approval.
-- [ ] Define how accepted proposals become Codex tasks and how verified receipts return to the garden.
-- [ ] Prevent thread state or agent confidence from masquerading as delivery proof.
-
-Gate: The workbench reduces coordination overhead without turning the garden into a noisy task dashboard or duplicating Agent Ops.
-
-### Phase 3.4: Personal knowledge integration
-
-- [ ] Define bounded projections into and retrieval from Kyle Knowledge.
-- [ ] Preserve authority, freshness, provenance, contradiction, and privacy metadata.
-- [ ] Promote only explicitly accepted blooms into durable knowledge.
-- [ ] Avoid bulk ingestion until bounded retrieval tests pass.
-- [ ] Verify export portability and clean disconnection from every integration.
-
-Gate: Integrations strengthen continuity without creating a second canonical knowledge system.
-
----
-
-## H4: Generalize beyond Kyle
-
-### Phase 4.1: External individual beta
-
-- [ ] Choose a narrow audience based on Kyle-first evidence: reflective creators, founders, designers, researchers, or another observed segment.
-- [ ] Design onboarding, sample gardens, privacy explanation, consent, and data import.
-- [ ] Establish tenant isolation, support, abuse handling, account recovery, deletion, and billing foundations.
-- [ ] Test whether product language and visual metaphors transfer beyond Kyle.
-- [ ] Define activation around a meaningful first return, not account creation or seed count.
-- [ ] Validate willingness to return and pay before broad feature expansion.
-
-### Phase 4.2: Team innovation greenhouse
-
-- [ ] Define ownership and visibility for submitted ideas, research, comments, and AI enrichment.
-- [ ] Preserve the submitter’s original idea and distinguish team edits from machine additions.
-- [ ] Add configurable enrichment workflows, review queues, comparison views, and export contracts.
-- [ ] Define research source and confidentiality policies for employer data.
-- [ ] Integrate with product-management tools only through scoped, reversible connectors.
-- [ ] Require approval before writing enriched concepts back to an external system.
-
-### Phase 4.3: Platform and ecosystem
-
-- [ ] Define a permissioned garden-pass API and event model only after two product modes reuse it.
-- [ ] Evaluate plugin or workflow templates without exposing raw private material by default.
-- [ ] Support portable export formats for sources, layout, revisions, provenance, and derived artifacts.
-- [ ] Evaluate local and user-selected models for privacy, cost, and offline use.
-- [ ] Define enterprise controls, audit logs, retention, legal terms, and compliance only when a real buyer requires them.
-
-Gate: Generalize only behaviors proven in at least two real contexts; do not build a speculative agent platform.
-
----
-
-## Cross-cutting planning tracks
-
-These tracks run through every horizon and must be represented in each phase gate.
-
-### Product and research
-
-- Problem evidence, target user, baseline, success measure, stop condition, and feedback loop.
-- Feature classification as now, next, later, or rejected.
-- Explicit non-goals and cannibalization risk when a new feature competes with quiet thinking.
-
-### Design and accessibility
-
-- Interaction states, visual hierarchy, content language, motion, reduced motion, responsive behavior, keyboard, screen reader, large text, and cognitive load.
-- Prototype evidence before production implementation.
-
-### Data, privacy, and security
-
-- Classification, minimization, source/derived separation, authorization, encryption, retention, export, deletion, backup, restore, audit, incident response, and threat modeling.
-- Private data never becomes public examples, analytics payloads, prompt logs, or model-training material without explicit permission.
-
-### AI quality and safety
-
-- Versioned workflows, structured outputs, provenance, uncertainty, contradiction, no-output behavior, prompt-injection resistance, evaluation corpus, regression gates, cost caps, and human correction.
-
-### Architecture and infrastructure
-
-- Capacity, performance, offline behavior, sync, queues, idempotency, retry, cancellation, observability, environments, CI/CD, rollback, provider portability, and disaster recovery.
-
-### Delivery and operations
-
-- Small implementation issues, dependency graph, acceptance criteria, test pyramid, release receipts, support process, cost review, and post-release monitoring.
+| O1 | Evaluation receipt with a pinned model | 10 | Runbook 0.4 is "Go": every threshold measured on the exact worker request, blind-scored by the owner, receipt committed. |
+| O2 | Tending live for the owner's tenant | 10 | Runbook phases 1 to 4b have receipts; `nightly_enabled` is on; one observed night recorded. |
+| O3 | Four weeks of nightly tending with a record | 9 | Four weekly reviews, a content-free count report per week, and two blind comparisons against a plain weekly summary. |
+| O4 | A verdict | 9 | A decision-log entry scoring the seven success conditions and six stop conditions, and a PI-2 plan that follows from it. |
+| O5 | Phone truth and deletion live | 6 | Real-iPhone check done and its findings fixed; the app installed to the owner's Home Screen; deletion switched on after a throwaway-account run. |
+| S1 | Stretch: TestFlight internal build | 4 | Only if ADR-009 is accepted, Apple Developer enrolment exists and O5 passed. Not started before dogfood week 2. |
+| S2 | Stretch: accessibility residue | 3 | Axe runs in CI; one screen-reader pass recorded. |
+
+### Sequence
+
+| Iteration | Target | Work | Gate to leave |
+|---|---|---|---|
+| I0 · Reconcile and unblock | Week 1 | B-01 to B-03, B-05, B-15 | Owner decisions made; provider project and key ready; hosted record matches reality. |
+| I1 · Evaluate | Week 2 | B-04 | 0.4 "Go". If it fails: one week to revise the workflow and re-run, then stop and record the result per ADR-004. |
+| I2 · Activate | Week 3 | B-06 to B-10, B-12, B-13 | Canaries pass, restore drill done, first invited reflection received by the owner. |
+| I3 · Nightly dogfood | Weeks 4 to 7 | B-11, B-14, weekly reviews; fixes from use; stretch items | Four reviews recorded. |
+| I4 · Verdict | Week 8 | B-16 | Decision recorded. Weeks 9 and 10 are slack for the evaluation retry and the holidays. |
+
+### Verdict criteria
+
+Continue requires all seven conditions in the [project brief](PROJECT_BRIEF.md)
+("Success definition"), the headline being at least one bloom per active week that is
+kept, extended or discussed. Stop or reposition on any of the six conditions in
+[product framing](product/PRODUCT_FRAMING.md) ("Disconfirming evidence"), chiefly:
+the blooms do not beat a plain weekly summary of the same entries. If only the writing
+proves valuable, the no-AI garden continues on its own.
+
+This PI deliberately substitutes real hosted tending for the Wizard-of-Oz study in the
+archived H1.3 and runs it together with the archived H2.4 dogfood. D-032 records the
+substitution.
+
+### What the owner has to do
+
+About five hours before nightly tending is on, then about thirty minutes a week.
+Nothing on the critical path moves without these.
+
+1. Activation decision pack (B-02), one sitting.
+2. Provider project, spend limit, key rotation, data-terms read (B-03).
+3. Blind-score the evaluation packet (B-04), one to two hours.
+4. Fifteen minutes with the app on an iPhone (B-15).
+5. Go or no-go at each runbook phase; watch the provider console during canaries.
+6. Choose the three dogfood gardens and write in them at least four days a week.
+7. Weekly review, then the verdict.
+
+### Risks to this PI
+
+- **Owner time is the critical path.** Every blocking item is the owner's. Mitigation:
+  batch the decisions into one sitting with recommendations prepared.
+- **The evaluation may fail.** The only run on real writing returned no bloom.
+  Mitigation: a one-week retry is budgeted; a fail is a recorded result, not a slip.
+- **Too little writing to judge.** Sparse nights correctly return nothing, and four
+  quiet weeks would prove nothing. Mitigation: the writing cadence in B-12, and
+  "nights with a bloom" in the weekly counts.
+- **First hosted execution.** The worker function has never run; the 150-second limit,
+  `pg_net` delivery and Vault are unverified. Mitigation: phase 2 and 3 exist for this.
+- **Provider retention.** The batch route is reported as ineligible for zero
+  retention, on search-summary evidence. Mitigation: first-party read in B-03 before
+  the transport is chosen.
+
+## Backlog
+
+Sizes are for agent execution: S up to a day, M two to four days, L one to two weeks.
+Owner time is listed separately. Items are in priority order within each band.
+
+### Now · PI-1 committed
+
+| ID | Item | Size | Waiting on |
+|---|---|---|---|
+| B-01 | Hosted state receipt and roadmap grooming. Done 2026-12-03. | S | — |
+| B-02 | Activation decision pack: the ten owner decisions in the [runbook](operations/AI_ACTIVATION_RUNBOOK.md) (model snapshot, reasoning effort, caps, transport, scheduler, restore-drill acceptance, receipt form, dropped marks, web flag, F-3/F-4/F-5), each with a recommendation, decided in one sitting and logged. | S | Owner, 45 min |
+| B-03 | Provider setup, runbook 1.1 to 1.4: first-party read of data terms, dedicated project with a spend limit, rotate the November 2 key, generate and set both function secrets. | S | Owner, 45 min |
+| B-04 | Evaluation receipt, runbook 0.4: pinned dated snapshot, the exact worker request, the 30-case and 48-case packets, blind scoring, all thresholds measured, receipt committed. Closes initiative 4's residue. | M | B-02, B-03; owner 1–2 h |
+| B-05 | Advisor and security preconditions: fix the mutable `search_path` on `private.run_nightly_enqueue` by migration; record accept or change for the eight `SECURITY DEFINER` functions (D-026's revisit trigger fired); confirm no password sign-in path; owner acceptance of F-3, F-4, F-5 (runbook 0.5). | S | Owner sign-off |
+| B-06 | Worker deploy with the runtime off, runbook phase 2: first execution of the Edge Function, authenticated request, worker URL in Vault, 150-second limit checked. | M | B-04 |
+| B-07 | Synthetic canaries, runbook 3.0 to 3.12, including the restore drill (3.10, also closes F-9) and deletion with provider work pending (3.9). | M | B-06 |
+| B-08 | Deletion live: throwaway-account run at every level, hosted check of the re-sign-in dialog, then both switches on. | S | B-06 |
+| B-09 | Owner activation, runbook phase 4: allowlist the owner's tenant, runtime on, `GARDEN_AI_ENABLED` in Vercel, first invited reflection, receipt. | S | B-07; owner go |
+| B-10 | Minimum safety for unattended runs: a content-free failure alert and a provider budget alarm. | S | B-06 |
+| B-11 | Nightly on, runbook 4b: 3.12 canary, one observed night, `nightly_enabled`, receipt. | S | B-09, B-10; owner go |
+| B-12 | Dogfood protocol: three gardens (a decision, a creative or product problem, a research question), writing cadence, weekly review template, fixed rules with no tuning to single outputs, private notes kept outside Git and a content-free summary in `operations/`. Includes one real import on hosted. | S | Owner picks gardens |
+| B-13 | Content-free weekly counts: passes, blooms published and withheld, responses by kind, nights with nothing, cost. A script over counts only. | S | B-09 |
+| B-14 | Weekly-summary baseline (R-002): in weeks 2 and 4, a blind comparison of that week's blooms against a plain summary of the same entries. | M | B-11; owner 30 min each |
+| B-15 | Real-iPhone check: save bar above the keyboard (audit #3), safe areas (#7), meadow smoothness and stillness (D-030), Home Screen install. Then fix what it finds. | S–M | Owner, 15 min |
+| B-16 | Verdict and PI-2 plan. | S | Four weekly reviews |
+
+### Now · PI-1 stretch
+
+| ID | Item | Size | Waiting on |
+|---|---|---|---|
+| B-17 | Decide ADR-009, then a Capacitor shell spike to a TestFlight internal build: Keychain session storage, kill and reopen, sign-out erasure, share-sheet export. | L | ADR-009 accepted; Apple Developer enrolment (owner spend); B-15 |
+| B-18 | Accessibility residue: axe step in CI; one real screen-reader pass (audit #26; initiatives 3, 7, 8); mobile-first CSS in the four desktop-down stylesheets (audit #29). | M | — |
+| B-19 | Document debt, listed under "Known stale records" below. | S–M | — |
+| B-20 | Repository hygiene: remove four local `codex/growth-*` branches (patch-equivalent to `main`), the `slow-garden-pr42` worktree, and eight merged remote branches. | S | Owner yes |
+
+### Next · PI-2 candidates
+
+Only if the verdict is continue or narrow. This is the pilot-readiness set; order will
+be reset by what the dogfood shows.
+
+| ID | Item | Size |
+|---|---|---|
+| B-21 | Privacy architecture decision: [options](architecture/PRIVACY_ARCHITECTURE_OPTIONS.md) A to B (per-user envelope keys, key destruction on deletion), whether zero retention is a requirement, final transport. Owner decision first. | L |
+| B-22 | Session revocation gap (D-029): a copied access token works against the data API for up to an hour after global sign-out. Database session check or shorter lifetime. Required before the browser store is the default or any second account exists. | M |
+| B-23 | Deletion for other people's accounts: retention window revisit (D-025), durable deletion receipt (T-13), email in the auth audit log, orphan retry ceiling. | M |
+| B-24 | Security review closure: F-1 nonce CSP, F-2 authenticated CSP receipt, F-4 RLS negative matrix, F-6 logging canary, F-7 draft encryption, F-8 export re-authentication, F-10, T-07; hosted header check. | L |
+| B-25 | Browser store as the default, then removal of the server path (D-027 conditions, including two-account RLS through a browser on hosted). | M |
+| B-26 | App Store submission pack: AI consent screen, privacy policy and support address, privacy label, review account, screenshots. | L |
+| B-27 | Pilot pack: beachhead choice, consent and privacy explanation, ten to twenty invited writers, a support channel. | M |
+| B-28 | Comprehension test with real people: the five-second level test and observation-versus-inference (R-005). | S–M |
+| B-29 | Tending fairness and cost from D-028's known limits: zero-share passes that still cost money, unused shares, scopes over twenty topics, invited passes outside the nightly budget. Only what the dogfood shows to matter. | M |
+| B-30 | Remaining trust responses: annotate and promote (the trust contract defines five; three are shipped). | M |
+
+### Later
+
+| ID | Item |
+|---|---|
+| B-31 | Billing vendor decision and the $8 / $12 / $15 price tests. |
+| B-32 | Content-free push notification; offline read cache and write outbox. |
+| B-33 | Attachments and image understanding, after an object-backup restore gate (K-016). |
+| B-34 | Explore mode and external research (archived H3.2). |
+| B-35 | Kyle Knowledge integration and the Codex workbench (archived H3.3, H3.4; R-010, R-011). |
+| B-36 | More import formats, server full-text search, cross-device draft sync, manual theme toggle. |
+| B-37 | Thousand-thought performance on a real phone. |
+
+### Not doing
+
+| Item | Why |
+|---|---|
+| Native SwiftUI client (`applications/ios`) | Preserved prototype. If there is an App Store app, it is the web build in a shell (ADR-009, pending acceptance). Two clients for one tenant is K-011 by choice. |
+| Team greenhouse and platform APIs (archived H4.2, H4.3) | Speculative until a second real context exists. |
+| Chat, autocomplete, live critique, streaks, mood scores, engagement notifications, public links, whole-vault ingestion | Rejected by the product invariants and the brief. |
+| Android, paid acquisition, enterprise compliance, annual plans | Rejected for now in the business model review. |
+| New surfaces, polish or growth lanes before the verdict | The PI-1 freeze. |
+
+## Owner decision queue
+
+In the order they block work.
+
+1. **Hosted apply.** Confirm who applied the seven November 16 migrations and whether
+   a recovery point was taken ([receipt](operations/HOSTED_STATE_2026-12-03.md)).
+2. **Activation decision pack** (B-02).
+3. **Provider spend**: project, limit and key (B-03). Spending needs your say-so.
+4. **Go or no-go** at runbook phases 2, 3, 4 and 4b.
+5. **ADR-009**: accept or reject. Three of its stages are merged while it is still
+   "proposed". Acceptance is what authorises a shell.
+6. **Apple Developer enrolment**, only if you want S1 in this PI.
+7. **Repository visibility and licence.** The repository is public with no licence
+   file; the task to decide this before creating a remote was never closed.
+8. **Working name.** "Slow Garden" and slowgarden.app are in use; the archived task to
+   choose a final name is still open. Recommendation: close it as decided.
+
+## Earlier waves, closed out
+
+A merged pull request is intermediate state. These waves are closed as waves; what
+they left unproven is carried by the backlog items named.
+
+| Wave | Merged | What it left open | Carried by |
+|---|---|---|---|
+| Web thinking garden, September 7–9 (#1–#4) | Yes | Hosted and physical-device evidence for persistent login and navigation. | B-15 |
+| September initiative wave (#6–#16) | Yes | See the table below. | — |
+| Living garden and tending tiers, October (#20–#26) | Yes | The owner go/no-go gate. | PI-1 |
+| Tending readiness, November 1–2 (#27, #28) | Yes | Superseded by the November 16 prerequisites. | B-04 to B-11 |
+| Growth lanes, November 4 (#29, #30) | Yes | Five hypotheses, none measured. | Frozen until there are users |
+| Market readiness, deletion, mobile-first, data layer, static export, November 15–19 (#31–#42) | Yes | Everything hosted, everything on a real phone, ADR-009 acceptance. | B-05 to B-11, B-15, B-17, B-22, B-25 |
+
+September initiatives, residue beyond the merge:
+
+| # | Initiative | Still unproven | Carried by |
+|---|---|---|---|
+| 1 | Test foundation | Non-English locale rendering only. | Accepted as closed |
+| 2 | Durable writing | Editor on hosted; Safari and Firefox private modes; a device. | B-15 |
+| 3 | Return Cabinet | A real screen reader; the real-data path. | B-09, B-18 |
+| 4 | Evaluation corpus | Blind human scoring of model output. | B-04 |
+| 5 | Activation readiness | Every hosted receipt. | B-06, B-07 |
+| 6 | Import and portability | An end-to-end import on hosted; the source-date decision. | B-12 |
+| 7 | Chronology and search | A real session; screen reader; a large garden. | B-18, B-37 |
+| 8 | Accessibility and mobile | A device; assistive technology; axe in CI. | B-15, B-18 |
+| 9 | Security hardening | Hosted header check; F-1, F-2, F-7, F-8. | B-24 |
+| 10 | First-run onboarding | Superseded by the November 4 recovery work and the seed-pack first run (#33). | Closed as superseded |
+
+## Horizon status
+
+| Horizon | Question | Status |
+|---|---|---|
+| H0 · Frame | Is delayed, visual synthesis better than journaling plus a weekly summary? | Framing documents complete. The diary study, concept-language test and interviews were never run. Exit gate not met. |
+| H1 · Prove | Can the seed-to-bloom loop create value without interrupting or overpowering the person? | Interaction and visual design are done and built. The batch-quality study was never run. Exit gate not met. PI-1 is aimed here. |
+| H2 · Build | Can the loop run safely and reliably across isolated private tenants? | Built for the web under D-019 rather than native-first. Unproven on hosted and on a phone. The four-week dogfood has not started. PI-1 covers it. |
+| H3 · Extend | Which adjacent workflows strengthen the core? | Not started. Deferred. |
+| H4 · Generalize | Can this serve people other than the owner? | Go-to-market and pricing are drafted as hypotheses. Not started. Deferred. |
+
+## Known stale records
+
+Carried as B-19. These documents are contradicted by later decisions or by the hosted
+project; this roadmap and the decision log win until they are corrected.
+
+- [Project brief](PROJECT_BRIEF.md): says iOS first with a weekly default. D-019 is web
+  first, tending is nightly (D-022, D-028), and D-024 asks for mobile first.
+- [Delivery record, November 16](operations/DELIVERY_2026-11-16.md) and the
+  [runbook](operations/AI_ACTIVATION_RUNBOOK.md): say the November 16 migrations are
+  not applied, and give the count variously as four, five, six and seven. All seven are
+  applied.
+- Runbook and ADR-008: disagree with D-026 on whether the worker secret is in Vault;
+  ADR-008 names `enqueue_nightly_passes()` where the job runs `run_nightly_enqueue()`.
+- ADR-009: header still "proposed"; "stage 3" means three different things across the
+  ADR, the operations records and D-029.
+- [Deletion record](operations/DELETION_2026-11-16.md), step 12: names only the web
+  flag. D-026 requires the database switch too.
+- [Go-to-market](product/GO_TO_MARKET.md): suggests softening "Wake to a bloom"
+  (D-024 keeps it) and lists deletion as available.
+- [Business model review](product/BUSINESS_MODEL_REVIEW.md): assumes an iOS
+  subscription and batch pricing, both now in question.
+- [Living garden design](design/LIVING_GARDEN.md): uses Garden / List where D-023 uses
+  Meadow / Pages.
+- [Research register](RESEARCH_REGISTER.md): R-009 is "proposed" although the privacy
+  research exists.
+- `applications/web/scripts/audit-gate.mjs`: the `braces` exception expired on
+  November 9 and is still listed.
 
 ## Roadmap maintenance
 
-- Review the current horizon at least monthly during active development.
-- Update a task only when there is an owner, evidence link, or explicit decision.
+- Review at each PI boundary, and whenever a gate passes or fails.
+- Update an item only with an owner, an evidence link or an explicit decision.
 - Record reversals in the decision log; do not silently rewrite past rationale.
-- Preserve rejected concepts and failed experiments with concise evidence so they are not repeatedly rediscovered.
-- Move features across horizons only when the dependency and product-thesis impact are documented.
-- Treat shipped code, a completed Codex task, and a deployed build as intermediate state; phase completion requires the stated exit gate.
+- A hosted change gets a dated receipt under `operations/` on the day it is made.
+- Merged code, a finished agent task and a deployed build are intermediate state. An
+  objective is done when its "done when" is true.

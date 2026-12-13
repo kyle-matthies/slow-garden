@@ -454,3 +454,46 @@ while the camera turns.
   path. Not run in WebKit, on iOS, or inside any shell.
 - Revisit when: the Capacitor shell is started (needs Apple Developer enrolment and
   a bundle id), or before the static target is given to anyone but Kyle.
+
+## D-032: Roadmap regroomed; PI-1 puts owner activation and a four-week verdict first
+
+- Date: 2026-12-03
+- Status: Decided by product review under the owner working agreement; reversible by
+  Kyle. Nothing owner-only is decided here.
+- Context: a grooming review found the roadmap stopped at November 4 and missed PRs
+  #31 to #42; every September initiative still showed as unchecked although merged;
+  three finished tracks (tending, deletion, the browser data path and static export)
+  sat behind switches waiting on the owner; none of the twelve research questions was
+  closed; and nightly tending had never run, so the product's central question
+  (K-001) was untested. A read-only check of the hosted project found all 14
+  migrations applied, where the repository's records say seven are pending. See the
+  [hosted state receipt](operations/HOSTED_STATE_2026-12-03.md).
+- Decision:
+  - The roadmap is rewritten around current state, one program increment and a
+    prioritised backlog. The previous roadmap is preserved at
+    [archive/ROADMAP_THROUGH_2026-11.md](archive/ROADMAP_THROUGH_2026-11.md); its
+    unchecked boxes were not re-evaluated one by one.
+  - PI-1, "First light": an evaluation receipt, hosted activation for the owner's
+    tenant, four weeks of nightly tending with a weekly record, and a verdict against
+    the brief's success definition and the framing's stop conditions. Real phone
+    checks and switching deletion on ride along.
+  - A freeze on new surfaces, polish, growth lanes, pricing and pilot preparation
+    until that verdict, apart from fixes found in daily use.
+  - Real hosted tending on the owner's writing, with a blind weekly-summary baseline
+    in weeks 2 and 4, substitutes for the Wizard-of-Oz batch study in the archived
+    H1.3 and is run together with the archived H2.4 dogfood.
+  - The September wave is closed as a wave. Each initiative's unproven residue is
+    carried by a named backlog item. Initiative 10 is superseded by the November 4
+    first-entry recovery and the seed-pack first run. Initiative 1 is accepted as
+    closed with non-English locale rendering unverified.
+  - The native SwiftUI client stays a preserved prototype and is not on the backlog.
+    If there is an App Store app, it is the web build in a shell, and only once
+    ADR-009 is accepted.
+  - App Store submission, the private pilot, privacy architecture beyond the current
+    hardened-plaintext option, and pricing are PI-2 candidates, conditional on the
+    verdict.
+- Not decided here: any activation go or no-go, provider spend, the ten runbook owner
+  decisions, ADR-009, Apple Developer enrolment, repository visibility and licence.
+  The roadmap's owner decision queue lists them in blocking order.
+- Revisit when: the verdict is recorded; the evaluation receipt fails twice; or Kyle
+  reorders the increment from use.
